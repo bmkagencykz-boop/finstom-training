@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FINSTOM — Учебное пособие отдела продаж</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Onest:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --teal:    #0D5C63;
+  --teal-dk: #083F45;
+  --teal-lt: #EBF4F5;
+  --gold:    #E8B84F;
+  --gold-lt: #FEF7E6;
+  --coral:   #E56B6F;
+  --coral-lt:#FBF0F0;
+  --green:   #52B788;
+  --green-lt:#EBF7F1;
+  --ink:     #1A2B2D;
+  --body:    #334155;
+  --muted:   #64748B;
+  --line:    #CBD5E1;
+  --bg:      #F1F5F9;
+  --card:    #FFFFFF;
+  --dark:    #0F2C2E;
+  --dark2:   #1A3A3D;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Onest',sans-serif;background:var(--bg);color:var(--body);min-height:100vh}
+
+/* ── NAV ── */
+.nav{background:var(--dark);position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(0,0,0,.3)}
+.nav-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none}
+.nav-inner::-webkit-scrollbar{display:none}
+.nav-logo{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:900;color:var(--gold);padding:18px 24px 18px 20px;white-space:nowrap;border-right:1px solid rgba(255,255,255,.08)}
+.nav-tab{padding:18px 20px;font-size:12px;font-weight:600;color:rgba(255,255,255,.45);cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;letter-spacing:.03em}
+.nav-tab:hover{color:rgba(255,255,255,.8)}
+.nav-tab.active{color:var(--gold);border-bottom-color:var(--gold)}
+
+/* ── HERO ── */
+.hero{background:var(--dark);padding:56px 0 64px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(232,184,79,.12) 0%,transparent 65%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-80px;right:-80px;width:350px;height:350px;background:radial-gradient(circle,rgba(13,92,99,.45) 0%,transparent 65%);pointer-events:none}
+.hero-badge{display:inline-block;background:var(--gold);color:var(--dark);font-family:'Unbounded',sans-serif;font-size:9px;font-weight:700;letter-spacing:.22em;padding:6px 18px;border-radius:2px;margin-bottom:22px;position:relative;z-index:1}
+.hero h1{font-family:'Unbounded',sans-serif;font-size:clamp(24px,4.5vw,42px);font-weight:900;color:#fff;line-height:1.12;margin-bottom:14px;position:relative;z-index:1}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero-sub{color:#7AACB0;font-size:15px;font-weight:300;position:relative;z-index:1;line-height:1.6;max-width:520px;margin:0 auto 32px}
+.hero-modules{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative;z-index:1}
+.hero-mod{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px 16px;font-size:12px;color:rgba(255,255,255,.7);font-weight:500;cursor:pointer;transition:all .2s}
+.hero-mod:hover,.hero-mod.cur{background:var(--teal);border-color:var(--teal);color:#fff}
+.hero-mod span{color:var(--gold);font-family:'Unbounded',sans-serif;font-size:10px;font-weight:700;margin-right:6px}
+
+/* ── PROGRESS ── */
+.progress-wrap{background:var(--dark2);padding:16px 0}
+.progress-inner{max-width:900px;margin:0 auto;padding:0 24px}
+.progress-row{display:flex;gap:16px;align-items:center}
+.progress-label{font-family:'Unbounded',sans-serif;font-size:9px;color:#4E7A80;letter-spacing:.15em;white-space:nowrap}
+.progress-track{flex:1;height:4px;background:rgba(255,255,255,.08);border-radius:2px}
+.progress-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .6s ease}
+.progress-count{font-family:'Unbounded',sans-serif;font-size:9px;color:var(--gold);white-space:nowrap;letter-spacing:.08em}
+
+/* ── LAYOUT ── */
+.page{display:none;max-width:900px;margin:0 auto;padding:40px 24px 100px}
+.page.active{display:block}
+
+/* ── SECTION HEAD ── */
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:28px;margin-top:52px}
+.sec-head:first-child{margin-top:0}
+.sec-num{width:46px;height:46px;background:var(--teal);color:#fff;font-family:'Unbounded',sans-serif;font-size:15px;font-weight:700;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sec-num.gold{background:var(--gold);color:var(--dark)}
+.sec-num.coral{background:var(--coral)}
+.sec-head-text h2{font-family:'Unbounded',sans-serif;font-size:16px;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:4px}
+.sec-head-text p{font-size:13px;color:var(--muted)}
+
+/* ── QUIZ CARD ── */
+.qcard{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:28px;margin-bottom:14px;transition:box-shadow .2s}
+.qcard:hover{box-shadow:0 6px 24px rgba(0,0,0,.07)}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.q-tag{font-family:'Unbounded',sans-serif;font-size:9px;font-weight:700;letter-spacing:.12em;padding:4px 10px;border-radius:3px}
+.q-tag.mod1{background:var(--teal-lt);color:var(--teal)}
+.q-tag.mod2{background:var(--gold-lt);color:#7A5200}
+.q-tag.mod3{background:var(--coral-lt);color:var(--coral)}
+.q-diff{font-size:11px;color:var(--muted)}
+.q-text{font-size:15px;font-weight:600;color:var(--ink);line-height:1.65;margin-bottom:20px}
+
+/* options */
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:13px 16px;border:1.5px solid var(--line);border-radius:9px;cursor:pointer;transition:all .18s;user-select:none}
+.opt:hover{border-color:var(--teal);background:#F0F7F8}
+.opt input{display:none}
+.opt-dot{width:20px;height:20px;border:2px solid var(--line);border-radius:50%;flex-shrink:0;margin-top:1px;transition:all .18s;display:flex;align-items:center;justify-content:center}
+.opt:hover .opt-dot{border-color:var(--teal)}
+.opt.sel .opt-dot{background:var(--teal);border-color:var(--teal)}
+.opt.sel .opt-dot::after{content:'';width:8px;height:8px;background:#fff;border-radius:50%}
+.opt.sel{border-color:var(--teal);background:#EBF4F5}
+.opt.ok{border-color:var(--green)!important;background:#EBF7F1!important}
+.opt.err{border-color:var(--coral)!important;background:var(--coral-lt)!important}
+.opt.ok .opt-dot{background:var(--green);border-color:var(--green)}
+.opt.err .opt-dot{background:var(--coral);border-color:var(--coral)}
+.opt.ok .opt-dot::after,.opt.err .opt-dot::after{content:'';width:8px;height:8px;background:#fff;border-radius:50%}
+.opt-text{font-size:14px;color:var(--body);line-height:1.55}
+
+/* feedback */
+.fb{margin-top:13px;padding:13px 16px;border-radius:8px;font-size:13.5px;line-height:1.65;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--green-lt);color:#2D7A4F;border-left:3px solid var(--green)}
+.fb.err{background:var(--coral-lt);color:#A03040;border-left:3px solid var(--coral)}
+
+.check-btn{margin-top:18px;padding:11px 26px;background:var(--teal);color:#fff;border:none;border-radius:8px;font-family:'Onest',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s}
+.check-btn:hover{background:var(--teal-dk)}
+.check-btn:disabled{opacity:.45;cursor:default}
+
+/* ── TASK CARD ── */
+.tcard{background:var(--card);border-radius:14px;border:1px solid var(--line);margin-bottom:14px;overflow:hidden}
+.tcard-head{background:var(--dark);padding:20px 26px;display:flex;align-items:center;gap:12px}
+.t-badge{background:var(--gold);color:var(--dark);font-family:'Unbounded',sans-serif;font-size:9px;font-weight:700;padding:5px 11px;border-radius:3px;letter-spacing:.1em;white-space:nowrap}
+.t-badge.coral{background:var(--coral)}
+.t-badge.green{background:var(--green)}
+.t-title{font-size:14px;font-weight:600;color:#fff;line-height:1.4}
+.tcard-body{padding:24px 26px}
+
+/* scenario */
+.scenario{background:var(--bg);border-left:3px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;font-size:13.5px;color:var(--body);line-height:1.75;margin-bottom:20px}
+.scenario strong{color:var(--ink);display:block;margin-bottom:4px}
+
+/* dialog */
+.dlg{margin-bottom:20px;border-radius:8px;overflow:hidden}
+.dlg-row{display:flex;margin-bottom:2px}
+.dlg-role{width:116px;flex-shrink:0;padding:11px 14px;font-size:11px;font-weight:700;letter-spacing:.04em;display:flex;align-items:flex-start}
+.dlg-role.p{background:#EFF3F8;color:var(--muted)}
+.dlg-role.m{background:#E7F3EF;color:#2D7A4F}
+.dlg-role.x{background:var(--coral-lt);color:var(--coral)}
+.dlg-txt{flex:1;padding:11px 14px;font-size:13.5px;line-height:1.65;font-style:italic}
+.dlg-txt.p{background:#F8FAFC}
+.dlg-txt.m{background:#EBF7F1}
+.dlg-txt.x{background:var(--coral-lt)}
+
+/* textarea */
+.t-instr{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:12px}
+.textarea{width:100%;min-height:130px;border:1.5px solid var(--line);border-radius:9px;padding:14px 16px;font-family:'Onest',sans-serif;font-size:14px;color:var(--body);resize:vertical;outline:none;transition:border-color .2s;line-height:1.65}
+.textarea:focus{border-color:var(--teal)}
+.textarea::placeholder{color:#A8B8C0}
+.textarea.tall{min-height:170px}
+.textarea.xtall{min-height:200px}
+
+/* hint */
+.hint{margin-top:16px;background:#FFFBEA;border:1px solid #F0D87A;border-radius:9px;overflow:hidden}
+.hint-btn{width:100%;text-align:left;padding:13px 16px;background:none;border:none;font-family:'Onest',sans-serif;font-size:13px;font-weight:600;color:#7A5A00;cursor:pointer;display:flex;align-items:center;gap:8px}
+.hint-arr{font-size:10px;transition:transform .2s}
+.hint-btn.open .hint-arr{transform:rotate(90deg)}
+.hint-body{display:none;padding:2px 16px 14px;font-size:13px;color:#5A4200;line-height:1.75}
+.hint-body.show{display:block}
+.hint-body strong{display:block;margin-bottom:6px;color:#3D2D00;margin-top:4px}
+.hi{padding-left:16px;position:relative;margin-bottom:5px}
+.hi::before{content:'→';position:absolute;left:0;color:var(--gold);font-weight:700}
+
+/* ── MODULE DIVIDER ── */
+.mod-div{display:flex;align-items:center;gap:16px;margin:56px 0 36px}
+.mod-div::before,.mod-div::after{content:'';flex:1;height:1px;background:var(--line)}
+.mod-div-label{background:var(--dark);color:var(--gold);font-family:'Unbounded',sans-serif;font-size:9px;font-weight:700;letter-spacing:.18em;padding:8px 18px;border-radius:20px;white-space:nowrap}
+
+/* ── SCORE ── */
+.score-block{background:var(--dark);border-radius:16px;padding:48px 36px;text-align:center;margin-top:56px;display:none}
+.score-block.show{display:block}
+.sc-label{font-family:'Unbounded',sans-serif;font-size:10px;color:var(--gold);letter-spacing:.18em;margin-bottom:16px}
+.sc-num{font-family:'Unbounded',sans-serif;font-size:60px;font-weight:900;color:#fff;line-height:1;margin-bottom:6px}
+.sc-sub{font-size:14px;color:#7AACB0;margin-bottom:24px}
+.sc-bar{height:8px;background:rgba(255,255,255,.1);border-radius:4px;max-width:360px;margin:0 auto 28px}
+.sc-bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--green));transition:width 1.2s ease}
+.sc-msg{font-size:15px;color:#fff;line-height:1.65;max-width:480px;margin:0 auto 32px}
+.sc-tasks{background:rgba(255,255,255,.06);border-radius:10px;padding:18px 22px;max-width:420px;margin:0 auto 28px;text-align:left}
+.sc-tasks p{font-size:13px;color:#9BBEC2;margin-bottom:8px}
+.sc-tasks li{font-size:13px;color:rgba(255,255,255,.75);line-height:1.6;list-style:none;padding-left:16px;position:relative;margin-bottom:4px}
+.sc-tasks li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700}
+.reset-btn{padding:13px 36px;background:var(--gold);color:var(--dark);border:none;border-radius:8px;font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:.1em;transition:opacity .2s}
+.reset-btn:hover{opacity:.85}
+
+/* finish */
+.finish-btn{width:100%;margin-top:44px;padding:18px;background:var(--teal);color:#fff;border:none;border-radius:12px;font-family:'Unbounded',sans-serif;font-size:12px;font-weight:700;cursor:pointer;letter-spacing:.06em;transition:background .2s}
+.finish-btn:hover{background:var(--teal-dk)}
+
+/* diff tags */
+.diff{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:4px;margin-bottom:12px;letter-spacing:.03em}
+.d1{background:var(--green-lt);color:var(--green)}
+.d2{background:var(--gold-lt);color:#8A6500}
+.d3{background:var(--coral-lt);color:var(--coral)}
+
+/* ── THEORY BLOCK ── */
+.theory{background:linear-gradient(135deg,var(--dark) 0%,var(--dark2) 100%);border-radius:14px;padding:28px 30px;margin-bottom:28px;position:relative;overflow:hidden}
+.theory::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:radial-gradient(circle,rgba(232,184,79,.1) 0%,transparent 70%);pointer-events:none}
+.theory-badge{font-family:'Unbounded',sans-serif;font-size:9px;font-weight:700;color:var(--gold);letter-spacing:.18em;margin-bottom:14px;opacity:.9}
+.theory h3{font-family:'Unbounded',sans-serif;font-size:17px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:14px}
+.theory-list{list-style:none}
+.theory-list li{font-size:14px;color:#9BBEC2;line-height:1.7;padding-left:20px;position:relative;margin-bottom:6px}
+.theory-list li::before{content:'—';position:absolute;left:0;color:var(--gold);font-weight:700}
+.theory-list li strong{color:#fff}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;margin-bottom:20px;font-size:13.5px}
+.tbl th{background:var(--teal);color:#fff;padding:11px 14px;text-align:left;font-weight:600}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--body);line-height:1.6}
+.tbl tr:nth-child(even) td{background:var(--bg)}
+.tbl tr:last-child td{border-bottom:none}
+
+@media(max-width:560px){
+  .hero h1{font-size:22px}
+  .page{padding:28px 16px 80px}
+  .qcard,.tcard-body{padding:20px 16px}
+  .dlg-role{width:88px}
+  .nav-tab{padding:16px 14px;font-size:11px}
+}
+
+/* ── NAME BAR ── */
+.name-bar{background:var(--dark2);border-bottom:1px solid rgba(255,255,255,.07);padding:12px 0}
+.name-bar-inner{max-width:900px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:12px}
+.name-label{font-family:'Unbounded',sans-serif;font-size:9px;color:var(--gold);letter-spacing:.15em;white-space:nowrap}
+.name-input{flex:1;max-width:280px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:8px 14px;font-family:'Onest',sans-serif;font-size:13px;color:#fff;outline:none;transition:border-color .2s}
+.name-input:focus{border-color:var(--gold)}
+.name-input::placeholder{color:rgba(255,255,255,.3)}
+.name-status{font-size:12px;color:rgba(255,255,255,.4);font-style:italic}
+.name-status.ok{color:var(--green)}
+
+/* ── SUBMIT PANEL ── */
+.submit-panel{position:fixed;bottom:0;left:0;right:0;background:var(--dark);border-top:1px solid rgba(255,255,255,.08);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;z-index:200;box-shadow:0 -8px 32px rgba(0,0,0,.3)}
+.submit-info{font-size:13px;color:#7AACB0;line-height:1.5}
+.submit-info strong{color:#fff;display:block;font-size:14px;margin-bottom:2px}
+.submit-btn{padding:13px 28px;background:var(--gold);color:var(--dark);border:none;border-radius:8px;font-family:'Unbounded',sans-serif;font-size:11px;font-weight:700;cursor:pointer;letter-spacing:.08em;white-space:nowrap;transition:all .2s;flex-shrink:0}
+.submit-btn:hover{opacity:.88}
+.submit-btn:disabled{opacity:.45;cursor:default}
+.submit-btn.sent{background:var(--green);color:#fff}
+
+/* ── TOAST ── */
+.toast{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-20px);background:var(--dark);border:1px solid var(--gold);color:#fff;padding:14px 24px;border-radius:10px;font-size:14px;font-weight:500;z-index:999;opacity:0;transition:all .4s;pointer-events:none;text-align:center;min-width:260px;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{border-color:var(--green)}
+.toast.err{border-color:var(--coral)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">FINSTOM</div>
+    <div class="nav-tab active" onclick="showPage('home')">Главная</div>
+    <div class="nav-tab" onclick="showPage('m1')">Модуль 1 · Кейсы</div>
+    <div class="nav-tab" onclick="showPage('m2')">Модуль 2 · Типы обращений</div>
+    <div class="nav-tab" onclick="showPage('m3')">Модуль 3 · Возражения</div>
+    <div class="nav-tab" onclick="showPage('m4')">Модуль 4 · Куратор</div>
+  </div>
+</div>
+
+<!-- NAME BAR -->
+<div class="name-bar">
+  <div class="name-bar-inner">
+    <span class="name-label">ВАШ ПРОФИЛЬ</span>
+    <input class="name-input" id="userName" type="text" placeholder="Введите ваше имя и должность..." oninput="onNameInput()" maxlength="60">
+    <span class="name-status" id="nameStatus">Введите имя — оно появится в таблице результатов</span>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SUBMIT PANEL -->
+<div class="submit-panel">
+  <div class="submit-info">
+    <strong id="submit-name-preview">Имя не введено</strong>
+    Когда закончите все модули — отправьте результаты руководителю
+  </div>
+  <button class="submit-btn" id="submitBtn" onclick="submitResults()" disabled>
+    Отправить результаты →
+  </button>
+</div>
+
+<!-- ════════ ГЛАВНАЯ ════════ -->
+<div class="page active" id="page-home">
+
+  <div class="hero">
+    <div class="hero-badge">УЧЕБНОЕ ПОСОБИЕ · ОТДЕЛ ПРОДАЖ</div>
+    <h1>Схема дожима<br><em>FINSTOM</em></h1>
+    <p class="hero-sub">Полный тренинг по трём ключевым модулям. Тесты с автопроверкой, практические задания и разборы диалогов.</p>
+    <div class="hero-modules">
+      <div class="hero-mod cur" onclick="showPage('m1')"><span>01</span>Работа с кейсами</div>
+      <div class="hero-mod" onclick="showPage('m2')"><span>02</span>Типы обращений</div>
+      <div class="hero-mod" onclick="showPage('m3')"><span>03</span>Возражения</div>
+      <div class="hero-mod" onclick="showPage('m4')"><span>04</span>Куратор пациента</div>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-inner">
+      <div class="progress-row">
+        <div class="progress-label">ОБЩИЙ ПРОГРЕСС</div>
+        <div class="progress-track"><div class="progress-fill" id="main-fill" style="width:0%"></div></div>
+        <div class="progress-count" id="main-count">0 / 15</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="max-width:900px;margin:0 auto;padding:48px 24px 80px">
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:40px">
+
+      <div style="background:var(--card);border-radius:14px;border:1px solid var(--line);padding:28px;cursor:pointer" onclick="showPage('m1')">
+        <div style="width:44px;height:44px;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:16px">
+          <span style="font-family:'Unbounded',sans-serif;font-size:16px;font-weight:700;color:var(--gold)">01</span>
+        </div>
+        <h3 style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.4">Работа с кейсами</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px">История похожего пациента как главный инструмент доверия. Подбор, структура, мостики.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-size:11px;background:var(--teal-lt);color:var(--teal);padding:3px 9px;border-radius:4px;font-weight:600">4 теста</span>
+          <span style="font-size:11px;background:var(--teal-lt);color:var(--teal);padding:3px 9px;border-radius:4px;font-weight:600">3 задания</span>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border-radius:14px;border:1px solid var(--line);padding:28px;cursor:pointer" onclick="showPage('m2')">
+        <div style="width:44px;height:44px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:16px">
+          <span style="font-family:'Unbounded',sans-serif;font-size:16px;font-weight:700;color:var(--dark)">02</span>
+        </div>
+        <h3 style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.4">Типы обращений</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px">Ценовой, общий, сформированный. Как распознать тип за 1 сообщение и выбрать алгоритм.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-size:11px;background:var(--gold-lt);color:#7A5200;padding:3px 9px;border-radius:4px;font-weight:600">3 теста</span>
+          <span style="font-size:11px;background:var(--gold-lt);color:#7A5200;padding:3px 9px;border-radius:4px;font-weight:600">2 задания</span>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border-radius:14px;border:1px solid var(--line);padding:28px;cursor:pointer" onclick="showPage('m3')">
+        <div style="width:44px;height:44px;background:var(--coral);border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:16px">
+          <span style="font-family:'Unbounded',sans-serif;font-size:16px;font-weight:700;color:#fff">03</span>
+        </div>
+        <h3 style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.4">Работа с возражениями</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px">Три слоя возражения, скрытые причины, техники перехвата. Только письменные ответы.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-size:11px;background:var(--coral-lt);color:var(--coral);padding:3px 9px;border-radius:4px;font-weight:600">только практика</span>
+          <span style="font-size:11px;background:var(--coral-lt);color:var(--coral);padding:3px 9px;border-radius:4px;font-weight:600">3 задания</span>
+        </div>
+      </div>
+
+      <div style="background:var(--card);border-radius:14px;border:1px solid var(--line);padding:28px;cursor:pointer" onclick="showPage('m4')">
+        <div style="width:44px;height:44px;background:#1D6B5E;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:16px">
+          <span style="font-family:'Unbounded',sans-serif;font-size:16px;font-weight:700;color:var(--gold)">04</span>
+        </div>
+        <h3 style="font-family:'Unbounded',sans-serif;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:8px;line-height:1.4">Куратор пациента</h3>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:16px">Логистика сопровождения от встречи до завершения лечения. 6 этапов, дожим, follow-up.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span style="font-size:11px;background:#E6F4F1;color:#1D6B5E;padding:3px 9px;border-radius:4px;font-weight:600">4 теста</span>
+          <span style="font-size:11px;background:#E6F4F1;color:#1D6B5E;padding:3px 9px;border-radius:4px;font-weight:600">3 задания</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="background:var(--dark);border-radius:14px;padding:28px 30px">
+      <div style="font-family:'Unbounded',sans-serif;font-size:9px;color:var(--gold);letter-spacing:.18em;margin-bottom:12px">КАК РАБОТАТЬ С ПОСОБИЕМ</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+        <div>
+          <div style="font-size:22px;margin-bottom:8px">🧠</div>
+          <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:4px">Сначала тест</div>
+          <div style="font-size:12px;color:#7AACB0;line-height:1.6">Выберите вариант и нажмите «Проверить» — сразу увидите правильный ответ с объяснением</div>
+        </div>
+        <div>
+          <div style="font-size:22px;margin-bottom:8px">✍️</div>
+          <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:4px">Потом задание</div>
+          <div style="font-size:12px;color:#7AACB0;line-height:1.6">Пишете свой ответ в поле. Есть подсказка — открывайте только после попытки</div>
+        </div>
+        <div>
+          <div style="font-size:22px;margin-bottom:8px">🎯</div>
+          <div style="font-size:13px;font-weight:600;color:#fff;margin-bottom:4px">Руководитель проверяет</div>
+          <div style="font-size:12px;color:#7AACB0;line-height:1.6">Письменные ответы сверяются вживую — это разбор, а не автопроверка</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     МОДУЛЬ 1: КЕЙСЫ
+════════════════════════════════════════════════ -->
+<div class="page" id="page-m1">
+
+  <div class="hero" style="padding:44px 0 52px">
+    <div class="hero-badge">МОДУЛЬ 01</div>
+    <h1>Работа с <em>кейсами</em></h1>
+    <p class="hero-sub">История похожего пациента — главный инструмент убеждения</p>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-inner">
+      <div class="progress-row">
+        <div class="progress-label">МОДУЛЬ 1</div>
+        <div class="progress-track"><div class="progress-fill" id="m1-fill" style="width:0%"></div></div>
+        <div class="progress-count" id="m1-count">0 / 4</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" style="display:block;padding-top:40px">
+  <div style="max-width:900px;margin:0 auto;padding:0 24px 100px">
+
+    <!-- Теория -->
+    <div class="theory">
+      <div class="theory-badge">ТЕОРИЯ · ВСПОМНИ ПЕРЕД ТЕСТОМ</div>
+      <h3>Формула «Я-тоже»</h3>
+      <ul class="theory-list">
+        <li><strong>Факты</strong> информируют. <strong>Истории</strong> убеждают.</li>
+        <li>Хорошая история = <strong>6 элементов:</strong> имя, возраст, ситуация, страх, решение, результат+эмоция</li>
+        <li><strong>Правило 3 совпадений:</strong> кейс работает, если совпадает по 3 из 4 параметров (возраст ±7, пол, тип ситуации, страх)</li>
+        <li><strong>Правило 1 кейса:</strong> один диалог — один кейс. Не завалить фотографиями</li>
+        <li>Порядок отправки: <strong>история (3–4 предложения) → фото → вопрос</strong></li>
+        <li>Мостики: «<strong>буквально недавно</strong>», «<strong>знаете, я вспомнила</strong>», «<strong>вы мне напомнили пациента</strong>»</li>
+      </ul>
+    </div>
+
+    <!-- ТЕСТЫ -->
+    <div class="sec-head">
+      <div class="sec-num">T</div>
+      <div class="sec-head-text"><h2>Тесты с автопроверкой</h2><p>4 вопроса — выберите ответ и нажмите проверить</p></div>
+    </div>
+
+    <!-- M1Q1 -->
+    <div class="qcard" id="m1q1">
+      <div class="q-meta"><span class="q-tag mod1">КЕЙСЫ · 01</span><span class="q-diff">⚡ Базовый</span></div>
+      <div class="q-text">Пациентка написала: «Нет двух нижних жевательных зубов, удалили год назад, боюсь что будет долго». Вы узнали её ситуацию. Что делаете СЛЕДУЮЩИМ шагом?</div>
+      <div class="opts" id="m1q1-opts">
+        <label class="opt" onclick="sel('m1q1',0)"><input type="radio" name="m1q1"><div class="opt-dot"></div><span class="opt-text">Сразу называете цену и предлагаете записаться</span></label>
+        <label class="opt" onclick="sel('m1q1',1)"><input type="radio" name="m1q1"><div class="opt-dot"></div><span class="opt-text">Рассказываете про технологию немедленной нагрузки и систему Straumann</span></label>
+        <label class="opt" onclick="sel('m1q1',2)"><input type="radio" name="m1q1"><div class="opt-dot"></div><span class="opt-text">Отправляете историю похожей пациентки в 3–4 предложениях, затем фото, затем диапазон цены</span></label>
+        <label class="opt" onclick="sel('m1q1',3)"><input type="radio" name="m1q1"><div class="opt-dot"></div><span class="opt-text">Отправляете 5–6 красивых фото «до/после» из вашей библиотеки</span></label>
+      </div>
+      <div class="fb" id="m1q1-fb"></div>
+      <button class="check-btn" onclick="chk('m1q1',2)" id="m1q1-btn">Проверить ответ</button>
+    </div>
+
+    <!-- M1Q2 -->
+    <div class="qcard" id="m1q2">
+      <div class="q-meta"><span class="q-tag mod1">КЕЙСЫ · 02</span><span class="q-diff">🔥 Средний</span></div>
+      <div class="q-text">Пишет Михаил, 39 лет. Нет одного переднего верхнего зуба — выбил на футболе месяц назад. Главный страх: «будет заметно, что это не мой зуб». Какой кейс из библиотеки подходит ЛУЧШЕ всего?</div>
+      <div class="opts" id="m1q2-opts">
+        <label class="opt" onclick="sel('m1q2',0)"><input type="radio" name="m1q2"><div class="opt-dot"></div><span class="opt-text">Нурлан, 63 года — полная адентия нижней, сложный случай с недостатком кости</span></label>
+        <label class="opt" onclick="sel('m1q2',1)"><input type="radio" name="m1q2"><div class="opt-dot"></div><span class="opt-text">Александр, 36 лет — 1 передний верхний, спортивная травма, боялся «будет заметно» — итог: сам не помнит какой свой</span></label>
+        <label class="opt" onclick="sel('m1q2',2)"><input type="radio" name="m1q2"><div class="opt-dot"></div><span class="opt-text">Айгуль, 44 года — 2 жевательных нижних, боялась цены, взяла рассрочку</span></label>
+        <label class="opt" onclick="sel('m1q2',3)"><input type="radio" name="m1q2"><div class="opt-dot"></div><span class="opt-text">Самый красивый кейс из библиотеки — результат лучше любого описания</span></label>
+      </div>
+      <div class="fb" id="m1q2-fb"></div>
+      <button class="check-btn" onclick="chk('m1q2',1)" id="m1q2-btn">Проверить ответ</button>
+    </div>
+
+    <!-- M1Q3 -->
+    <div class="qcard" id="m1q3">
+      <div class="q-meta"><span class="q-tag mod1">КЕЙСЫ · 03</span><span class="q-diff">🔥 Средний</span></div>
+      <div class="q-text">Вы отправили историю и фото. Пациент ответил: «Красиво, но у меня совсем другая ситуация». Что это означает и что делать?</div>
+      <div class="opts" id="m1q3-opts">
+        <label class="opt" onclick="sel('m1q3',0)"><input type="radio" name="m1q3"><div class="opt-dot"></div><span class="opt-text">Пациент не заинтересован — ждать, пока сам решит</span></label>
+        <label class="opt" onclick="sel('m1q3',1)"><input type="radio" name="m1q3"><div class="opt-dot"></div><span class="opt-text">Отправить ещё 5–6 кейсов — среди них точно найдётся похожий</span></label>
+        <label class="opt" onclick="sel('m1q3',2)"><input type="radio" name="m1q3"><div class="opt-dot"></div><span class="opt-text">Кейс не совпал — уточнить детали его ситуации и подобрать более похожий (правило 3 совпадений)</span></label>
+        <label class="opt" onclick="sel('m1q3',3)"><input type="radio" name="m1q3"><div class="opt-dot"></div><span class="opt-text">Убедить, что ситуации всегда похожи — главное результат</span></label>
+      </div>
+      <div class="fb" id="m1q3-fb"></div>
+      <button class="check-btn" onclick="chk('m1q3',2)" id="m1q3-btn">Проверить ответ</button>
+    </div>
+
+    <!-- M1Q4 -->
+    <div class="qcard" id="m1q4">
+      <div class="q-meta"><span class="q-tag mod1">КЕЙСЫ · 04</span><span class="q-diff">💎 Сложный</span></div>
+      <div class="q-text">Менеджер собирается отправить кейс пациенту. Какой ПРАВИЛЬНЫЙ порядок действий?</div>
+      <div class="opts" id="m1q4-opts">
+        <label class="opt" onclick="sel('m1q4',0)"><input type="radio" name="m1q4"><div class="opt-dot"></div><span class="opt-text">Фото до/после → текстовое описание → предложить записаться</span></label>
+        <label class="opt" onclick="sel('m1q4',1)"><input type="radio" name="m1q4"><div class="opt-dot"></div><span class="opt-text">История в 3–4 предложениях → фото с подписью (имя, срок) → вопрос или предложение следующего шага</span></label>
+        <label class="opt" onclick="sel('m1q4',2)"><input type="radio" name="m1q4"><div class="opt-dot"></div><span class="opt-text">Сначала цена, потом история, потом фото — чтобы пациент сразу понял стоимость</span></label>
+        <label class="opt" onclick="sel('m1q4',3)"><input type="radio" name="m1q4"><div class="opt-dot"></div><span class="opt-text">Длинный текст с медицинскими подробностями + все фото сразу</span></label>
+      </div>
+      <div class="fb" id="m1q4-fb"></div>
+      <button class="check-btn" onclick="chk('m1q4',1)" id="m1q4-btn">Проверить ответ</button>
+    </div>
+
+    <div class="mod-div"><span class="mod-div-label">ПРАКТИЧЕСКИЕ ЗАДАНИЯ</span></div>
+
+    <div class="sec-head">
+      <div class="sec-num gold">П</div>
+      <div class="sec-head-text"><h2>Практические задания</h2><p>Пишете сами — руководитель проверяет вживую</p></div>
+    </div>
+
+    <!-- M1T1 -->
+    <div class="tcard">
+      <div class="tcard-head"><span class="t-badge">ЗАДАНИЕ 01</span><span class="t-title">Напишите историю кейса по шаблону «6 элементов»</span></div>
+      <div class="tcard-body">
+        <span class="diff d1">⚡ Базовое</span>
+        <div class="scenario"><strong>Вводные данные:</strong>Пациентка Динара, 49 лет, нет двух верхних передних зубов (удалили год назад из-за кариеса). Страх: «будет заметно, что не мои». Решение: два импланта Straumann + циркониевые коронки, цвет по сканеру, немедленная нагрузка. Срок: 5 месяцев. Сейчас сама говорит: «не помню, какой свой, какой нет».</div>
+        <p class="t-instr">✍️ Напишите историю в 3–4 предложениях — как отправили бы в WhatsApp:</p>
+        <textarea class="textarea" placeholder="Буквально две недели назад к нам обращалась..."></textarea>
+        <div class="hint">
+          <button class="hint-btn" onclick="hint(this)"><span class="hint-arr">▶</span>Подсказка — 6 элементов правильной истории</button>
+          <div class="hint-body">
+            <strong>В истории должно быть:</strong>
+            <div class="hi">Имя + возраст («Динара, 49 лет»)</div>
+            <div class="hi">Ситуация = как у него («два верхних передних, год назад»)</div>
+            <div class="hi">Главный страх («боялась, что будет заметно»)</div>
+            <div class="hi">Что решило сомнения («цвет подбирали по сканеру»)</div>
+            <div class="hi">Решение + срок («два импланта, коронки сразу, 5 месяцев»)</div>
+            <div class="hi">Результат + эмоция («сама не помнит, какой свой»)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M1T2 -->
+    <div class="tcard">
+      <div class="tcard-head"><span class="t-badge coral">ЗАДАНИЕ 02</span><span class="t-title">Найдите ошибки — исправьте диалог</span></div>
+      <div class="tcard-body">
+        <span class="diff d2">🔥 Средний</span>
+        <div class="scenario"><strong>Ситуация:</strong>Олег, 41 год, нет одного нижнего жевательного. Написал: «Сколько стоит имплант?» Менеджер ответил так:</div>
+        <div class="dlg">
+          <div class="dlg-row"><div class="dlg-role p">Пациент</div><div class="dlg-txt p">Сколько стоит имплант?</div></div>
+          <div class="dlg-row"><div class="dlg-role x">❌ Менеджер</div><div class="dlg-txt x">Добрый день! Имплантация от 250 000 ₸ под ключ. У нас импланты Straumann — лучшая швейцарская система, приживаемость 98%, гарантия 10 лет. Посмотрите наши кейсы — вот 8 работ. Если хотите, запишитесь на консультацию, сейчас есть акция!</div></div>
+        </div>
+        <p class="t-instr">✍️ Перечислите 4+ ошибки и напишите правильный ответ:</p>
+        <textarea class="textarea tall" placeholder="Ошибки:&#10;1. &#10;2. &#10;3. &#10;4. &#10;&#10;Правильный ответ:&#10;"></textarea>
+        <div class="hint">
+          <button class="hint-btn" onclick="hint(this)"><span class="hint-arr">▶</span>Подсказка — на что обратить внимание</button>
+          <div class="hint-body">
+            <div class="hi">Что сделал ДО цены? (квалификация)</div>
+            <div class="hi">Сколько кейсов нужно? (правило 1 кейса)</div>
+            <div class="hi">Что идёт перед фото? (история или сразу картинки?)</div>
+            <div class="hi">Слово «акция» на первом контакте — уместно?</div>
+            <div class="hi">Был ли «мостик» перед кейсом?</div>
+            <div class="hi">Правильный порядок: история → фото → вопрос</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M1T3 -->
+    <div class="tcard">
+      <div class="tcard-head"><span class="t-badge green">ЗАДАНИЕ 03</span><span class="t-title">История-предостережение: пациент молчит 2 дня после «подумаю»</span></div>
+      <div class="tcard-body">
+        <span class="diff d3">💎 Сложное</span>
+        <div class="scenario"><strong>Сценарий:</strong>Вы отправили историю и фото. Асель, 46 лет, ответила «спасибо, подумаю» и пропала. Прошло 2 дня. Напишите одно возвращающее сообщение с историей-предостережением (пациент тоже «думал» — что потерял).</div>
+        <p class="t-instr">✍️ Напишите сообщение для Асель:</p>
+        <textarea class="textarea xtall" placeholder="Асель, добрый день! ..."></textarea>
+        <div class="hint">
+          <button class="hint-btn" onclick="hint(this)"><span class="hint-arr">▶</span>Подсказка — структура + готовый кейс</button>
+          <div class="hint-body">
+            <strong>Структура сообщения (3 части):</strong>
+            <div class="hi">Мягкое обращение — «думать правильно, я не тороплю»</div>
+            <div class="hi">История-предостережение: «была похожая пациентка…»</div>
+            <div class="hi">Не давление, а забота + конкретное предложение</div>
+            <strong>Готовый кейс для истории:</strong>
+            <div class="hi">Светлана, 51 год — сказала «подумаю», вернулась через 6 мес. За это время ушла кость → костная пластика +130 000 ₸ + ещё 4 мес ожидания. Говорит: «жалею, что не пришла на консультацию сразу»</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="finish-btn" onclick="finishModule('m1')">Завершить модуль 1 и посмотреть результат →</button>
+
+    <div class="score-block" id="m1-score">
+      <div class="sc-label">РЕЗУЛЬТАТ · МОДУЛЬ 1</div>
+      <div class="sc-num" id="m1-sc-num">—</div>
+      <div class="sc-sub">правильных ответов в тестах</div>
+      <div class="sc-bar"><div class="sc-bar-fill" id="m1-sc-fill" style="width:0%"></div></div>
+      <div class="sc-msg" id="m1-sc-msg"></div>
+      <div class="sc-tasks">
+        <p>Практические задания — проверьте с руководителем:</p>
+        <li>Задание 1: история по 6 элементам (Динара, 49 лет)</li>
+        <li>Задание 2: разбор ошибок диалога с Олегом</li>
+        <li>Задание 3: история-предостережение для Асель</li>
+      </div>
+      <button class="reset-btn" onclick="resetModule('m1')">Пройти ещё раз</button>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     МОДУЛЬ 2: ТИПЫ ОБРАЩЕНИЙ
+════════════════════════════════════════════════ -->
+<div class="page" id="page-m2">
+
+  <div class="hero" style="padding:44px 0 52px">
+    <div class="hero-badge">МОДУЛЬ 02</div>
+    <h1>Типы <em>обращений</em></h1>
+    <p class="hero-sub">Ценовой, общий, сформированный — как распознать и выбрать алгоритм</p>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-inner">
+      <div class="progress-row">
+        <div class="progress-label">МОДУЛЬ 2</div>
+        <div class="progress-track"><div class="progress-fill" id="m2-fill" style="width:0%"></div></div>
+        <div class="progress-count" id="m2-count">0 / 3</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" style="display:block;padding-top:40px">
+  <div style="max-width:900px;margin:0 auto;padding:0 24px 100px">
+
+    <div class="theory">
+      <div class="theory-badge">ТЕОРИЯ · 3 ТИПА ОБРАЩЕНИЙ</div>
+      <h3>Определи тип за первые 1–2 сообщения</h3>
+      <table class="tbl" style="margin-top:16px">
+        <tr><th>Тип</th><th>Как пишет</th><th>Первый шаг</th></tr>
+        <tr><td><strong style="color:var(--coral)">ТИП 1 · Ценовой</strong></td><td style="color:rgba(255,255,255,.75)">«Сколько стоит?», «Цена под ключ?», «А у вас дорого?»</td><td style="color:rgba(255,255,255,.75)">2 вопроса → диапазон → кейс</td></tr>
+        <tr><td><strong style="color:var(--gold)">ТИП 2 · Общий</strong></td><td style="color:rgba(255,255,255,.75)">«Здравствуйте», «Хочу записаться», «Подскажите»</td><td style="color:rgba(255,255,255,.75)">3 квалифицирующих вопроса → кейс</td></tr>
+        <tr><td><strong style="color:var(--green)">ТИП 3 · Сформированный</strong></td><td style="color:rgba(255,255,255,.75)">«Нет 3 зубов, хочу импланты», «Мне назначили брекеты»</td><td style="color:rgba(255,255,255,.75)">Эмпатия → 1 уточнение → кейс</td></tr>
+      </table>
+      <ul class="theory-list" style="margin-top:8px">
+        <li><strong>50%</strong> обращений — ценовые. <strong>35%</strong> — общие. <strong>15%</strong> — сформированные</li>
+        <li>Конверсия: ценовой ~35% → общий ~45% → сформированный ~65%</li>
+        <li>Максимум <strong>5 сообщений</strong> до записи — не затягивайте диалог</li>
+      </ul>
+    </div>
+
+    <div class="sec-head">
+      <div class="sec-num" style="background:var(--gold);color:var(--dark)">T</div>
+      <div class="sec-head-text"><h2>Тесты с автопроверкой</h2><p>3 вопроса на определение типа и алгоритма</p></div>
+    </div>
+
+    <!-- M2Q1 -->
+    <div class="qcard" id="m2q1">
+      <div class="q-meta"><span class="q-tag mod2">ТИПЫ · 01</span><span class="q-diff">⚡ Базовый</span></div>
+      <div class="q-text">Пациент написал: «Добрый день, у вас в клинике делают брекеты? Сколько это стоит?» К какому типу относится это обращение?</div>
+      <div class="opts" id="m2q1-opts">
+        <label class="opt" onclick="sel('m2q1',0)"><input type="radio" name="m2q1"><div class="opt-dot"></div><span class="opt-text">ТИП 2 — Общий: просто спрашивает про услугу</span></label>
+        <label class="opt" onclick="sel('m2q1',1)"><input type="radio" name="m2q1"><div class="opt-dot"></div><span class="opt-text">ТИП 1 — Ценовой: главный маркер «сколько стоит?»</span></label>
+        <label class="opt" onclick="sel('m2q1',2)"><input type="radio" name="m2q1"><div class="opt-dot"></div><span class="opt-text">ТИП 3 — Сформированный: уже знает что хочет</span></label>
+        <label class="opt" onclick="sel('m2q1',3)"><input type="radio" name="m2q1"><div class="opt-dot"></div><span class="opt-text">Невозможно определить с первого сообщения</span></label>
+      </div>
+      <div class="fb" id="m2q1-fb"></div>
+      <button class="check-btn" onclick="chk('m2q1',1,'m2')" id="m2q1-btn">Проверить ответ</button>
+    </div>
+
+    <!-- M2Q2 -->
+    <div class="qcard" id="m2q2">
+      <div class="q-meta"><span class="q-tag mod2">ТИПЫ · 02</span><span class="q-diff">🔥 Средний</span></div>
+      <div class="q-text">Ценовой пациент написал: «Имплант — 350 тысяч? У вас в 2 раза дороже чем в другой клинике!» Что делает менеджер ПЕРВЫМ?</div>
+      <div class="opts" id="m2q2-opts">
+        <label class="opt" onclick="sel('m2q2',0)"><input type="radio" name="m2q2"><div class="opt-dot"></div><span class="opt-text">Объясняет преимущества швейцарских имплантов и качество работы</span></label>
+        <label class="opt" onclick="sel('m2q2',1)"><input type="radio" name="m2q2"><div class="opt-dot"></div><span class="opt-text">Спрашивает что входит в цену в той клинике — и разбирает разницу</span></label>
+        <label class="opt" onclick="sel('m2q2',2)"><input type="radio" name="m2q2"><div class="opt-dot"></div><span class="opt-text">Предлагает скидку или акцию чтобы удержать пациента</span></label>
+        <label class="opt" onclick="sel('m2q2',3)"><input type="radio" name="m2q2"><div class="opt-dot"></div><span class="opt-text">Соглашается что у них дороже и рекомендует другую клинику</span></label>
+      </div>
+      <div class="fb" id="m2q2-fb"></div>
+      <button class="check-btn" onclick="chk('m2q2',1,'m2')" id="m2q2-btn">Проверить ответ</button>
+    </div>
+
+    <!-- M2Q3 -->
+    <div class="qcard" id="m2q3">
+      <div class="q-meta"><span class="q-tag mod2">ТИПЫ · 03</span><span class="q-diff">💎 Сложный</span></div>
+      <div class="q-text">Пришёл сформированный запрос: «Здравствуйте, у меня нет трёх зубов на нижней челюсти, уже год. Хочу имплантацию. Консультировался в двух клиниках.» Первый шаг менеджера?</div>
+      <div class="opts" id="m2q3-opts">
+        <label class="opt" onclick="sel('m2q3',0)"><input type="radio" name="m2q3"><div class="opt-dot"></div><span class="opt-text">Задать 3 стандартных квалифицирующих вопроса как всегда</span></label>
+        <label class="opt" onclick="sel('m2q3',1)"><input type="radio" name="m2q3"><div class="opt-dot"></div><span class="opt-text">Сразу назвать цену — пациент уже всё знает</span></label>
+        <label class="opt" onclick="sel('m2q3',2)"><input type="radio" name="m2q3"><div class="opt-dot"></div><span class="opt-text">Эмпатия + ОДНО уточнение («вы уже консультировались или впервые?»), потом кейс похожего пациента</span></label>
+        <label class="opt" onclick="sel('m2q3',3)"><input type="radio" name="m2q3"><div class="opt-dot"></div><span class="opt-text">Спросить почему не записался в тех двух клиниках</span></label>
+      </div>
+      <div class="fb" id="m2q3-fb"></div>
+      <button class="check-btn" onclick="chk('m2q3',2,'m2')" id="m2q3-btn">Проверить ответ</button>
+    </div>
+
+    <div class="mod-div"><span class="mod-div-label">ПРАКТИЧЕСКИЕ ЗАДАНИЯ</span></div>
+
+    <!-- M2T1 -->
+    <div class="tcard">
+      <div class="tcard-head"><span class="t-badge">ЗАДАНИЕ 01</span><span class="t-title">Определите тип и напишите первый ответ</span></div>
+      <div class="tcard-body">
+        <span class="diff d1">⚡ Базовое</span>
+        <div class="scenario"><strong>Три пациента — три первых сообщения:</strong>
+А) «Привет, у вас делают виниры? Много ли стоит сделать 6 штук?»<br>
+Б) «Здравствуйте. Меня интересует ортодонтия»<br>
+В) «Добрый день. Мне назначили брекеты в другой клинике, хочу сравнить цены и условия, у меня 3 класс прикуса»</div>
+        <p class="t-instr">✍️ Для каждого пациента: укажите тип + напишите первый ответ менеджера (2–3 предложения):</p>
+        <textarea class="textarea xtall" placeholder="А) Тип: ...&#10;Ответ: ...&#10;&#10;Б) Тип: ...&#10;Ответ: ...&#10;&#10;В) Тип: ...&#10;Ответ: ..."></textarea>
+        <div class="hint">
+          <button class="hint-btn" onclick="hint(this)"><span class="hint-arr">▶</span>Подсказка — первый шаг для каждого типа</button>
+          <div class="hint-body">
+            <div class="hi"><strong>Ценовой (А):</strong> не называть цену — задать 2 вопроса: «Сколько штук?», «Ваши зубы сейчас в хорошем состоянии?» → потом диапазон → кейс</div>
+            <div class="hi"><strong>Общий (Б):</strong> «Расскажите — что беспокоит? Зубы сейчас кривые, или прикус, или что-то ещё?» + 2 уточнения</div>
+            <div class="hi"><strong>Сформированный (В):</strong> «Понял вас! Уточню один момент — в той клинике уже сделали КТ и снимки, или только осмотр?» → потом кейс похожего</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M2T2 -->
+    <div class="tcard">
+      <div class="tcard-head"><span class="t-badge coral">ЗАДАНИЕ 02</span><span class="t-title">Ролевая игра — полный диалог с ценовым пациентом</span></div>
+      <div class="tcard-body">
+        <span class="diff d3">💎 Сложное</span>
+        <div class="scenario"><strong>Сценарий:</strong>Диана, 38 лет, написала: «Сколько стоит имплант под ключ? Видела рекламу, там написано от 150 000 ₸». Напишите полный диалог менеджера — от первого ответа до предложения записаться. Максимум 5 сообщений менеджера.</div>
+        <p class="t-instr">✍️ Напишите диалог (формат: «Менеджер: ...», «Диана: ...»):</p>
+        <textarea class="textarea xtall" style="min-height:220px" placeholder="Менеджер: Диана, добрый день! ...&#10;&#10;Диана: ...&#10;&#10;Менеджер: ..."></textarea>
+        <div class="hint">
+          <button class="hint-btn" onclick="hint(this)"><span class="hint-arr">▶</span>Подсказка — алгоритм ценового типа</button>
+          <div class="hint-body">
+            <strong>3 шага ценового типа:</strong>
+            <div class="hi">Шаг 1: 2 уточняющих вопроса («сколько зубов?», «как давно нет?»)</div>
+            <div class="hi">Шаг 2: диапазон + кейс похожего пациента (история + фото)</div>
+            <div class="hi">Шаг 3: срочность через медицинский аргумент + предложение записи + «1000 ₸ входит в лечение»</div>
+            <strong>Про 150 000 ₸:</strong>
+            <div class="hi">Спросить что у них входит — скорее всего только имплант без коронки и абатмента. Разобрать честно</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="finish-btn" onclick="finishModule('m2')">Завершить модуль 2 →</button>
+
+    <div class="score-block" id="m2-score">
+      <div class="sc-label">РЕЗУЛЬТАТ · МОДУЛЬ 2</div>
+      <div class="sc-num" id="m2-sc-num">—</div>
+      <div class="sc-sub">правильных ответов в тестах</div>
+      <div class="sc-bar"><div class="sc-bar-fill" id="m2-sc-fill" style="width:0%"></div></div>
+      <div class="sc-msg" id="m2-sc-msg"></div>
+      <div class="sc-tasks">
+        <p>Практика — проверьте с руководителем:</p>
+        <li>Задание 1: типы и первые ответы (А, Б, В)</li>
+        <li>Задание 2: полный диалог с ценовым пациентом Дианой</li>
+      </div>
+      <button class="reset-btn" onclick="resetModule('m2')">Пройти ещё раз</button>
+    </div>
+
+  </div></div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     МОДУЛЬ 3: ВОЗРАЖЕНИЯ
+════════════════════════════════════════════════ -->
+<div class="page" id="page-m3">
+
+  <div class="hero" style="padding:44px 0 52px">
+    <div class="hero-badge">МОДУЛЬ 03</div>
+    <h1>Работа с <em>возражениями</em></h1>
+    <p class="hero-sub">Здесь нет вариантов ответа — только ваши собственные. Руководитель разбирает вживую</p>
+  </div>
+
+  <div class="page" style="display:block;padding-top:40px">
+  <div style="max-width:900px;margin:0 auto;padding:0 24px 100px">
+
+    <div class="theory">
+      <div class="theory-badge">ТЕОРИЯ · ТРИ СЛОЯ ВОЗРАЖЕНИЯ</div>
+      <h3>Пациент почти никогда не говорит настоящую причину</h3>
+      <ul class="theory-list" style="margin-top:12px">
+        <li><strong>Верхний слой (20%):</strong> то что говорит вслух — «дорого», «подумаю», «посоветуюсь»</li>
+        <li><strong>Средний слой (50%):</strong> функциональная причина — «не понимаю за что столько», «сейчас нет денег»</li>
+        <li><strong>Нижний слой (30%):</strong> настоящий страх — «боюсь выглядеть лохом», «боюсь что обманут опять»</li>
+        <li>Работать нужно с <strong>нижним слоем</strong> — именно там закрываются 80% сделок</li>
+        <li>Молчание 3–5 секунд после возражения — пациент сам добавит настоящую причину</li>
+        <li><strong>«Да, и»</strong> — пациент считывает манипуляцию. Используйте предположение и калиброванный вопрос</li>
+      </ul>
+    </div>
+
+    <div class="sec-head">
+      <div class="sec-num coral">П</div>
+      <div class="sec-head-text"><h2>Только письменные задания</h2><p>Пишите свои варианты — не ищите «правильный», ищите настоящий</p></div>
+    </div>
+
+    <!-- M3T1 -->
+    <div class="tcard">
+      <div class="tcard-head"><span class="t-badge">ЗАДАНИЕ 01</span><span class="t-title">Разберите возражение по трём слоям и ответьте</span></div>
+      <div class="tcard-body">
+        <span class="diff d1">⚡ Базовое</span>
+        <div class="scenario"><strong>Ситуация:</strong>Пациент написал: «Ну, 450 тысяч… это очень дорого, я не рассчитывал на такую сумму». Разберите что он на самом деле думает и напишите ответ менеджера.</div>
+        <p class="t-instr">✍️ Заполните три слоя и напишите ответ:</p>
+        <textarea class="textarea xtall" placeholder="Верхний слой (что говорит):&#10;...&#10;&#10;Средний слой (что думает на самом деле):&#10;...&#10;&#10;Нижний слой (настоящий страх):&#10;...&#10;&#10;Мой ответ пациенту:&#10;..."></textarea>
+        <div class="hint">
+          <button class="hint-btn" onclick="hint(this)"><span class="hint-arr">▶</span>Подсказка — калиброванный вопрос</button>
+          <div class="hint-body">
+            <strong>Вместо «да, сумма серьёзная, и именно поэтому…»:</strong>
+            <div class="hi">«Понимаю. Можно уточню — а с чем сейчас сравниваете: с другой клиникой или с другим вариантом лечения?»</div>
+            <div class="hi">«Скажите, а что должно входить в эту цену, чтобы она казалась справедливой?»</div>
+            <div class="hi">Дать пациенту говорить — он сам назовёт истинную причину</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M3T2 -->
+    <div class="tcard">
+      <div class="tcard-head"><span class="t-badge coral">ЗАДАНИЕ 02</span><span class="t-title">Перехват: пациент уже прощается</span></div>
+      <div class="tcard-body">
+        <span class="diff d2">🔥 Средний</span>
+        <div class="scenario"><strong>Диалог:</strong></div>
+        <div class="dlg">
+          <div class="dlg-row"><div class="dlg-role p">Пациент</div><div class="dlg-txt p">Спасибо за информацию, я подумаю и напишу если что.</div></div>
+          <div class="dlg-row"><div class="dlg-role x">❌ Менеджер</div><div class="dlg-txt x">Хорошо, ждём вас! Если что — пишите 😊</div></div>
+        </div>
+        <div class="scenario" style="margin-top:0">«Если что» — пациент не напишет. Конверсия = 0%.</div>
+        <p class="t-instr">✍️ Напишите три варианта перехвата вместо «ждём вас»:</p>
+        <textarea class="textarea xtall" placeholder="Вариант 1 (честный вопрос):&#10;...&#10;&#10;Вариант 2 (договор без обязательств):&#10;...&#10;&#10;Вариант 3 (материал вместо записи):&#10;..."></textarea>
+        <div class="hint">
+          <button class="hint-btn" onclick="hint(this)"><span class="hint-arr">▶</span>Подсказка — 3 техники перехвата</button>
+          <div class="hint-body">
+            <strong>Перехват 1 — «Честный вопрос»:</strong>
+            <div class="hi">«Можно один вопрос напоследок — не чтобы убедить, просто для себя. Что я могла бы сказать или показать, чтобы вы решили прийти на консультацию?»</div>
+            <strong>Перехват 2 — «Без обязательств»:</strong>
+            <div class="hi">«Предложу компромисс: приходите на консультацию без решения. Доктор сделает КТ, напишет план — вы заберёте и уйдёте думать уже с конкретными цифрами. 1000 ₸, входит в лечение.»</div>
+            <strong>Перехват 3 — «Материал»:</strong>
+            <div class="hi">«Пока думаете — пришлю три вещи которые обычно помогают принять решение: видео доктора, расчёт рассрочки, отзыв похожего пациента. Хорошо?»</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M3T3 -->
+    <div class="tcard">
+      <div class="tcard-head"><span class="t-badge green">ЗАДАНИЕ 03</span><span class="t-title">Скрытое возражение: найдите настоящую причину и закройте</span></div>
+      <div class="tcard-body">
+        <span class="diff d3">💎 Сложное</span>
+        <div class="scenario"><strong>Ситуация:</strong>Пациентка Светлана, 55 лет, звонит после консультации. Говорит: «Я не думаю, что мне сейчас надо это делать. Лучше детям помогу, у меня внуки подрастают...» На самом деле — скрытое возражение. Какое? Напишите что она чувствует на самом деле и как вы ответите.</div>
+        <p class="t-instr">✍️ Определите скрытое возражение и напишите ответ куратора:</p>
+        <textarea class="textarea xtall" placeholder="Скрытое возражение (из какого слоя?):&#10;...&#10;&#10;Что она на самом деле чувствует:&#10;...&#10;&#10;Ответ куратора:&#10;..."></textarea>
+        <div class="hint">
+          <button class="hint-btn" onclick="hint(this)"><span class="hint-arr">▶</span>Подсказка — скрытые возражения</button>
+          <div class="hint-body">
+            <strong>Это скрытое возражение №4 из урока:</strong>
+            <div class="hi">«Я не заслуживаю таких трат на себя» — особенно у женщин 45+</div>
+            <div class="hi">«Это эгоизм — тратить на себя такие деньги»</div>
+            <strong>Как отвечать — переводите в заботу о семье:</strong>
+            <div class="hi">«Светлана, можно скажу как думаю? У вас впереди 25–30 лет жизни. Здоровые зубы = нормальное питание = меньше болезней в старости. Это не «трата на себя» — это чтобы в 75 лет вы играли с внуками, а не сидели в больницах. И чтобы они ухаживали за вами меньше, а не больше»</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--dark);border-radius:14px;padding:28px 30px;margin-top:32px">
+      <div style="font-family:'Unbounded',sans-serif;font-size:9px;color:var(--gold);letter-spacing:.18em;margin-bottom:12px">РАЗБОР ПОСЛЕ ТРЕНИНГА</div>
+      <p style="font-size:14px;color:#fff;font-weight:600;margin-bottom:8px">Как проверить задания этого модуля</p>
+      <p style="font-size:13px;color:#7AACB0;line-height:1.7">Руководитель читает ответы по каждому заданию вслух — группа обсуждает. Ключевые вопросы для разбора:</p>
+      <ul style="margin-top:10px;list-style:none">
+        <li style="font-size:13px;color:rgba(255,255,255,.7);padding-left:16px;position:relative;margin-bottom:6px;line-height:1.6"><span style="position:absolute;left:0;color:var(--gold)">→</span>Задание 1: попал ли в нижний слой или остановился на верхнем?</li>
+        <li style="font-size:13px;color:rgba(255,255,255,.7);padding-left:16px;position:relative;margin-bottom:6px;line-height:1.6"><span style="position:absolute;left:0;color:var(--gold)">→</span>Задание 2: был ли перехват с ценностью или просто «другая формулировка того же»?</li>
+        <li style="font-size:13px;color:rgba(255,255,255,.7);padding-left:16px;position:relative;line-height:1.6"><span style="position:absolute;left:0;color:var(--gold)">→</span>Задание 3: удалось ли перевести «эгоизм» в «заботу о семье» без давления?</li>
+      </ul>
+    </div>
+
+  </div></div>
+</div>
+
+
+<script>
+// ══ GOOGLE SHEETS ENDPOINT ══════════════════════════
+// После настройки Apps Script — вставьте сюда вашу ссылку
+const SHEET_URL = 'ВСТАВЬТЕ_СЮДА_ССЫЛКУ_ИЗ_APPS_SCRIPT';
+
+// ── ИМЯ ПОЛЬЗОВАТЕЛЯ ─────────────────────────────────
+function onNameInput() {
+  const val = document.getElementById('userName').value.trim();
+  const status = document.getElementById('nameStatus');
+  const preview = document.getElementById('submit-name-preview');
+  const btn = document.getElementById('submitBtn');
+  if(val.length >= 2) {
+    status.textContent = '✓ Имя сохранено';
+    status.className = 'name-status ok';
+    preview.textContent = val;
+    btn.disabled = false;
+  } else {
+    status.textContent = 'Введите имя — оно появится в таблице результатов';
+    status.className = 'name-status';
+    preview.textContent = 'Имя не введено';
+    btn.disabled = true;
+  }
+}
+
+// ── TOAST ─────────────────────────────────────────────
+function showToast(msg, type='ok') {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  setTimeout(()=>{ t.className='toast'; }, 4000);
+}
+
+// ── СБОР ВСЕХ ОТВЕТОВ ─────────────────────────────────
+function collectAnswers() {
+  // Письменные ответы — берём все textarea
+  const textareas = document.querySelectorAll('.textarea');
+  const answers = {};
+  const labels = [
+    'М1-Зад1: История Динары',
+    'М1-Зад2: Ошибки диалога Олега',
+    'М1-Зад3: История-предостережение Асели',
+    'М2-Зад1: Три типа А/Б/В',
+    'М2-Зад2: Диалог с Дианой',
+    'М3-Зад1: Три слоя возражения',
+    'М3-Зад2: Три перехвата',
+    'М3-Зад3: Скрытое возражение Светланы',
+    'М4-Зад1: Скрипт встречи Ирины',
+    'М4-Зад2: Разговор о цене Светланой',
+    'М4-Зад3: Follow-up Арману',
+  ];
+  textareas.forEach((ta, i) => {
+    const label = labels[i] || `Задание ${i+1}`;
+    answers[label] = ta.value.trim() || '(не заполнено)';
+  });
+  return answers;
+}
+
+// ── ОТПРАВКА В GOOGLE SHEETS ──────────────────────────
+async function submitResults() {
+  const name = document.getElementById('userName').value.trim();
+  if(name.length < 2) { showToast('Введите ваше имя!', 'err'); return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Отправляю...';
+
+  const answers = collectAnswers();
+
+  const payload = {
+    name,
+    timestamp: new Date().toLocaleString('ru-RU'),
+    // Баллы по модулям
+    score_m1: `${S.scores.m1 || 0}/4`,
+    score_m2: `${S.scores.m2 || 0}/3`,
+    score_m4: `${S.scores.m4 || 0}/4`,
+    score_total: `${(S.scores.m1||0)+(S.scores.m2||0)+(S.scores.m4||0)}/11`,
+    // Письменные ответы
+    ...answers,
+  };
+
+  // Если SHEET_URL не настроен — показываем инструкцию
+  if(SHEET_URL === 'ВСТАВЬТЕ_СЮДА_ССЫЛКУ_ИЗ_APPS_SCRIPT') {
+    console.log('Данные для отправки:', payload);
+    showToast('⚠️ Укажите SHEET_URL в коде. Данные выведены в консоль (F12)', 'err');
+    btn.disabled = false;
+    btn.textContent = 'Отправить результаты →';
+    return;
+  }
+
+  try {
+    await fetch(SHEET_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    btn.className = 'submit-btn sent';
+    btn.textContent = '✓ Отправлено!';
+    showToast(`✓ Результаты ${name} отправлены в таблицу!`, 'ok');
+  } catch(e) {
+    showToast('Ошибка отправки. Проверьте интернет-соединение.', 'err');
+    btn.disabled = false;
+    btn.textContent = 'Отправить результаты →';
+  }
+}
+const S = {
+  sel: {},
+  chkd: {},
+  scores: { m1: 0, m2: 0, m4: 0 },
+  total: 0,
+};
+
+const CORRECT = {
+  m1q1: 2, m1q2: 1, m1q3: 2, m1q4: 1,
+  m2q1: 1, m2q2: 1, m2q3: 2,
+  m4q1: 1, m4q2: 2, m4q3: 0, m4q4: 2,
+};
+
+const OK_MSG = {
+  m1q1: '✅ Верно! Сначала история похожего пациента (3–4 предложения) → потом фото → потом диапазон цены. История прогревает — фото доказывает.',
+  m1q2: '✅ Верно! Александр: мужчина, 36 лет (±3 от 39), один передний зуб, спорт, тот же страх «будет заметно». 4 из 4 параметров — идеальное попадание.',
+  m1q3: '✅ Верно! «Другая ситуация» = кейс не совпал. Уточните детали и подберите более похожий. Один точный кейс сильнее 10 случайных.',
+  m1q4: '✅ Верно! Правильный порядок: история (текст) → фото с подписью → вопрос или следующий шаг. Без истории фото — просто картинка.',
+  m2q1: '✅ Верно! Ценовой тип — главный маркер «сколько стоит?». 50% входящих — ценовые. Алгоритм: 2 вопроса → диапазон → кейс.',
+  m2q2: '✅ Верно! Сначала выяснить что у них входит в цену. В «150 000» обычно только имплант без коронки и абатмента. Разобрать честно — без обесценивания конкурента.',
+  m2q3: '✅ Верно! Сформированный уже знает что хочет — задавать 3 стандартных вопроса раздражает. Одно уточнение + кейс: быстро и уважительно к его знанию темы.',
+  m4q1: '✅ Верно! Куратор — не менеджер и не администратор. «Персональный куратор» звучит как сервис высокого уровня и сразу выделяет клинику. Плюс пациент понимает, к кому обращаться.',
+  m4q2: '✅ Верно! Куратор фиксирует ВСЁ: вопросы пациента во время консультации — это его скрытые возражения. Они появятся в переговорной, и куратор будет готов.',
+  m4q3: '✅ Верно! Деньги и дожим — только в переговорной или у ресепшена, но не в кабинете врача. Врач = доверие и лечение. Куратор = деньги и план.',
+  m4q4: '✅ Верно! Никогда нельзя отпускать пациента «в пустоту». Либо оплата, либо конкретная дата возврата + канал связи + что куратор пришлёт. Иначе пациент исчезнет.',
+};
+
+const ERR_MSG = {
+  m1q1: '❌ Не совсем. Сразу цена или характеристики — пропускаем главное: историю похожего пациента. Правильный порядок: история → фото → цена диапазоном.',
+  m1q2: '❌ Не совсем. Проверьте по 4 параметрам: Александр — мужчина, 36 лет, передний зуб, спорт, тот же страх «будет заметно». Это идеальное совпадение.',
+  m1q3: '❌ Не совсем. «Другая ситуация» — сигнал что кейс не попал. Правильно: уточнить ситуацию и подобрать более похожий. Не отпускать и не засыпать фото.',
+  m1q4: '❌ Не совсем. Фото без истории = просто картинка. Сначала история прогревает интерес, потом фото работает как доказательство.',
+  m2q1: '❌ Не совсем. «Сколько стоит?» — главный маркер ценового типа, даже если в сообщении есть другие вопросы. Алгоритм: 2 вопроса → диапазон → кейс.',
+  m2q2: '❌ Не совсем. Оправдания и скидки на первый контакт — слабая позиция. Сначала выясните что входит в «дешёвую» цену у конкурента. Часто там только имплант без всего остального.',
+  m2q3: '❌ Не совсем. Сформированный пациент уже изучил тему. 3 стандартных вопроса звучат как игнорирование его знаний. Одно точное уточнение — и сразу кейс.',
+  m4q1: '❌ Не совсем. Называть себя «менеджером» или «администратором» — значит потерять ценность роли. «Персональный куратор» = сервис, забота, единственный контакт. Пациент сразу чувствует разницу.',
+  m4q2: '❌ Не совсем. Куратор на консультации — не участник медицинского разговора, а наблюдатель. Его задача: молча фиксировать ВСЁ — вопросы пациента, его реакции, сомнения. Это топливо для дожима.',
+  m4q3: '❌ Не совсем. В кабинете врача о деньгах не говорят — это разрушает доверие к врачу. Куратор забирает пациента после консультации и ведёт в переговорную. Там — деньги.',
+  m4q4: '❌ Не совсем. «Жду новостей» = пациент не вернётся. Всегда нужно зафиксировать либо оплату, либо конкретную дату возврата + канал + что куратор пришлёт до этого момента.',
+};
+
+// ── НАВИГАЦИЯ ────────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  const pageEl = document.getElementById('page-' + id);
+  if(pageEl) pageEl.classList.add('active');
+  const tabs = document.querySelectorAll('.nav-tab');
+  const map = { home:0, m1:1, m2:2, m3:3, m4:4 };
+  if(tabs[map[id]]) tabs[map[id]].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.hero-mod').forEach((m,i) => {
+    const ids = ['m1','m2','m3','m4'];
+    m.classList.toggle('cur', ids[i] === id);
+  });
+}
+
+// ── SELECT / CHECK ───────────────────────────────────────
+function sel(qId, idx) {
+  if(S.chkd[qId]) return;
+  S.sel[qId] = idx;
+  document.querySelectorAll(`#${qId}-opts .opt`).forEach((o,i) => {
+    o.classList.toggle('sel', i===idx);
+  });
+}
+
+function chk(qId, correct, module) {
+  if(S.chkd[qId]) return;
+  const selected = S.sel[qId];
+  if(selected === undefined || selected === null) { alert('Выберите вариант'); return; }
+  S.chkd[qId] = true;
+  const opts = document.querySelectorAll(`#${qId}-opts .opt`);
+  opts.forEach((o,i) => {
+    o.classList.remove('sel');
+    if(i === correct) o.classList.add('ok');
+    if(i === selected && selected !== correct) o.classList.add('err');
+  });
+  const fb = document.getElementById(`${qId}-fb`);
+  const isOk = selected === correct;
+  fb.className = 'fb show ' + (isOk ? 'ok' : 'err');
+  fb.textContent = isOk ? OK_MSG[qId] : ERR_MSG[qId];
+  document.getElementById(`${qId}-btn`).disabled = true;
+  if(isOk && module) S.scores[module] = (S.scores[module]||0) + 1;
+  updateProgress(module);
+}
+
+// ── PROGRESS ─────────────────────────────────────────────
+function updateProgress(mod) {
+  if(!mod) return;
+  const qs = { m1:4, m2:3, m4:4 };
+  const total = qs[mod] || 0;
+  if(!total) return;
+  const done = Object.keys(S.chkd).filter(k => k.startsWith(mod) && S.chkd[k]).length;
+  const pct = Math.round(done/total*100);
+  const fill = document.getElementById(mod+'-fill');
+  const count = document.getElementById(mod+'-count');
+  if(fill) fill.style.width = pct+'%';
+  if(count) count.textContent = `${done} / ${total}`;
+  // main — всего 11 тестов (4+3+4)
+  const allDone = Object.keys(S.chkd).filter(k=>S.chkd[k]).length;
+  const mainFill = document.getElementById('main-fill');
+  const mainCount = document.getElementById('main-count');
+  if(mainFill) mainFill.style.width = Math.round(allDone/11*100)+'%';
+  if(mainCount) mainCount.textContent = `${allDone} / 11`;
+}
+
+// ── HINTS ────────────────────────────────────────────────
+function hint(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('show');
+}
+
+// ── FINISH MODULE ────────────────────────────────────────
+const MOD_TOTAL = { m1:4, m2:3, m4:4 };
+const MOD_MSGS = {
+  m1: {
+    0:'Нужно повторить материал. Перечитайте методичку по кейсам — особенно правило 3 совпадений и порядок отправки.',
+    1:'Есть понимание, но есть пробелы. Разберите задания с руководителем и пройдите ещё раз.',
+    2:'Хороший результат! Теория усвоена. Теперь главное — применять в каждом диалоге сегодня.',
+    3:'Отлично! Почти всё верно. Ещё раз на задания — и готово.',
+    4:'Превосходно! Теория усвоена полностью. Вперёд к практике!',
+  },
+  m2: {
+    0:'Нужно повторить три типа обращений и алгоритм для каждого. Разберите с руководителем.',
+    1:'Есть понимание одного типа, но остальные смешиваются. Порепетируйте определение типа на примерах.',
+    2:'Хороший результат! Два из трёх — это сильно. Разберите что не получилось.',
+    3:'Отлично! Все типы определяете правильно. Фокус на практику диалогов.',
+  },
+  m4: {
+    0:'Нужно перечитать методичку по кураторству. Особенно этапы 1, 4 и 6 — встреча, дожим и follow-up.',
+    1:'Есть базовое понимание, но ключевые моменты смешиваются. Разберите с руководителем.',
+    2:'Хорошо! Большинство этапов понимаете правильно. Поработайте над практическими заданиями.',
+    3:'Отлично! Почти всё верно. Закрепите в реальных ситуациях с пациентами.',
+    4:'Превосходно! Весь протокол куратора усвоен. Вы готовы работать самостоятельно.',
+  },
+};
+
+function finishModule(mod) {
+  const total = MOD_TOTAL[mod];
+  if(!total) { alert('Этот модуль без автотестов — разбирайте с руководителем'); return; }
+  const checked = Object.keys(S.chkd).filter(k => k.startsWith(mod) && S.chkd[k]).length;
+  if(checked < total) {
+    alert(`Сначала проверьте все тесты в этом модуле (${total} шт)`);
+    return;
+  }
+  const score = S.scores[mod] || 0;
+  const block = document.getElementById(mod+'-score');
+  block.classList.add('show');
+  document.getElementById(mod+'-sc-num').textContent = `${score}/${total}`;
+  document.getElementById(mod+'-sc-msg').textContent = MOD_MSGS[mod][score];
+  setTimeout(()=>{
+    document.getElementById(mod+'-sc-fill').style.width = Math.round(score/total*100)+'%';
+  },300);
+  block.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ── RESET ────────────────────────────────────────────────
+function resetModule(mod) {
+  const keys = Object.keys(S.chkd).filter(k=>k.startsWith(mod));
+  keys.forEach(k => { delete S.chkd[k]; delete S.sel[k]; });
+  S.scores[mod] = 0;
+  keys.forEach(qId => {
+    const opts = document.querySelectorAll(`#${qId}-opts .opt`);
+    if(!opts.length) return;
+    opts.forEach(o => o.className='opt');
+    const fb = document.getElementById(`${qId}-fb`);
+    if(fb) { fb.className='fb'; fb.textContent=''; }
+    const btn = document.getElementById(`${qId}-btn`);
+    if(btn) btn.disabled=false;
+  });
+  document.querySelectorAll(`#page-${mod} .textarea`).forEach(t=>t.value='');
+  document.querySelectorAll(`#page-${mod} .hint-body`).forEach(h=>h.classList.remove('show'));
+  document.querySelectorAll(`#page-${mod} .hint-btn`).forEach(b=>b.classList.remove('open'));
+  const scoreBlock = document.getElementById(mod+'-score');
+  if(scoreBlock) scoreBlock.classList.remove('show');
+  const fillEl = document.getElementById(mod+'-sc-fill');
+  if(fillEl) fillEl.style.width='0%';
+  updateProgress(mod);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+
+<!-- ════════════════════════════════════════════════
+     МОДУЛЬ 4: КУРАТОР ПАЦИЕНТА
+════════════════════════════════════════════════ -->
+<div class="page" id="page-m4">
+
+  <div class="hero" style="padding:44px 0 52px">
+    <div class="hero-badge">МОДУЛЬ 04</div>
+    <h1>Куратор <em>пациента</em></h1>
+    <p class="hero-sub">Логистика сопровождения от встречи до завершения лечения — 6 этапов</p>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-inner">
+      <div class="progress-row">
+        <div class="progress-label">МОДУЛЬ 4</div>
+        <div class="progress-track"><div class="progress-fill" id="m4-fill" style="width:0%"></div></div>
+        <div class="progress-count" id="m4-count">0 / 4</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page" style="display:block;padding-top:40px">
+  <div style="max-width:900px;margin:0 auto;padding:0 24px 100px">
+
+    <!-- Теория -->
+    <div class="theory">
+      <div class="theory-badge">ТЕОРИЯ · 6 ЭТАПОВ РАБОТЫ КУРАТОРА</div>
+      <h3>Куратор — мост между врачом и решением пациента</h3>
+      <table class="tbl" style="margin-top:16px">
+        <tr><th>#</th><th>Этап</th><th>Главная задача</th></tr>
+        <tr><td style="color:var(--gold);font-weight:700">01</td><td style="color:rgba(255,255,255,.85)">Встреча пациента</td><td style="color:rgba(255,255,255,.65)">Представиться как «персональный куратор», объяснить структуру визита, снять тревогу</td></tr>
+        <tr><td style="color:var(--gold);font-weight:700">02</td><td style="color:rgba(255,255,255,.85)">Присутствие на консультации</td><td style="color:rgba(255,255,255,.65)">Молчать и фиксировать ВСЁ: вопросы пациента, реакции, сомнения, цены врача</td></tr>
+        <tr><td style="color:var(--gold);font-weight:700">03</td><td style="color:rgba(255,255,255,.85)">Передача плана лечения</td><td style="color:rgba(255,255,255,.65)">Уточнить план у врача → распечатать с 3 вариантами цены → пересказать своими словами</td></tr>
+        <tr><td style="color:var(--gold);font-weight:700">04</td><td style="color:rgba(255,255,255,.85)">Дожим в переговорной</td><td style="color:rgba(255,255,255,.65)">Вопросы → финансовые инструменты → возражения → оплата ИЛИ конкретная дата возврата</td></tr>
+        <tr><td style="color:var(--gold);font-weight:700">05</td><td style="color:rgba(255,255,255,.85)">Сопровождение во время лечения</td><td style="color:rgba(255,255,255,.65)">Напоминания за 2 дня, звонок после процедуры, касания с ценностью</td></tr>
+        <tr><td style="color:var(--gold);font-weight:700">06</td><td style="color:rgba(255,255,255,.85)">Follow-up после «подумаю»</td><td style="color:rgba(255,255,255,.65)">7 касаний по дням (0→2→5→10→21→45→90). Каждое — с ценностью, не «напомнить»</td></tr>
+      </table>
+      <ul class="theory-list" style="margin-top:12px">
+        <li>Куратор — <strong>не продавец</strong>. Куратор — помощник пациента. Из позиции «помогаю» продажи идут лучше</li>
+        <li>Куратор — <strong>не врач</strong>. Не отвечает на медицинские вопросы — передаёт врачу</li>
+        <li>Конверсия с куратором: <strong>65–75%</strong>. Без куратора: 35–45%</li>
+        <li>Никогда не отпускать пациента «в пустоту»: <strong>либо оплата, либо конкретная дата</strong></li>
+      </ul>
+    </div>
+
+    <!-- ТЕСТЫ -->
+    <div class="sec-head">
+      <div class="sec-num" style="background:#1D6B5E">T</div>
+      <div class="sec-head-text"><h2>Тесты с автопроверкой</h2><p>4 вопроса по протоколу работы куратора</p></div>
+    </div>
+
+    <!-- M4Q1 -->
+    <div class="qcard" id="m4q1">
+      <div class="q-meta">
+        <span class="q-tag" style="background:#E6F4F1;color:#1D6B5E">КУРАТОР · 01</span>
+        <span class="q-diff">⚡ Базовый</span>
+      </div>
+      <div class="q-text">Куратор встречает пациента у входа. Как правильно представиться?</div>
+      <div class="opts" id="m4q1-opts">
+        <label class="opt" onclick="sel('m4q1',0)"><input type="radio" name="m4q1"><div class="opt-dot"></div><span class="opt-text">«Здравствуйте, я администратор клиники, провожу вас к врачу»</span></label>
+        <label class="opt" onclick="sel('m4q1',1)"><input type="radio" name="m4q1"><div class="opt-dot"></div><span class="opt-text">«Добрый день! Меня зовут Алина, я ваш персональный куратор — сегодня сопровождаю вас, отвечаю на все вопросы. Я ваш единственный контакт в клинике»</span></label>
+        <label class="opt" onclick="sel('m4q1',2)"><input type="radio" name="m4q1"><div class="opt-dot"></div><span class="opt-text">«Здравствуйте, вы к нам на консультацию? Подождите немного, врач скоро освободится»</span></label>
+        <label class="opt" onclick="sel('m4q1',3)"><input type="radio" name="m4q1"><div class="opt-dot"></div><span class="opt-text">«Добрый день! Я менеджер по сопровождению пациентов. Чай или кофе?»</span></label>
+      </div>
+      <div class="fb" id="m4q1-fb"></div>
+      <button class="check-btn" onclick="chk('m4q1',1,'m4')" id="m4q1-btn">Проверить ответ</button>
+    </div>
+
+    <!-- M4Q2 -->
+    <div class="qcard" id="m4q2">
+      <div class="q-meta">
+        <span class="q-tag" style="background:#E6F4F1;color:#1D6B5E">КУРАТОР · 02</span>
+        <span class="q-diff">🔥 Средний</span>
+      </div>
+      <div class="q-text">Куратор присутствует на консультации. Врач объясняет план лечения, пациент задаёт вопросы. Что делает куратор в этот момент?</div>
+      <div class="opts" id="m4q2-opts">
+        <label class="opt" onclick="sel('m4q2',0)"><input type="radio" name="m4q2"><div class="opt-dot"></div><span class="opt-text">Помогает врачу отвечать на вопросы пациента — они работают в паре</span></label>
+        <label class="opt" onclick="sel('m4q2',1)"><input type="radio" name="m4q2"><div class="opt-dot"></div><span class="opt-text">Тихо сидит в стороне, ничего не делает — его задача только проводить</span></label>
+        <label class="opt" onclick="sel('m4q2',2)"><input type="radio" name="m4q2"><div class="opt-dot"></div><span class="opt-text">Молча фиксирует в блокноте: все вопросы пациента, его реакции, цены и сроки — это топливо для дожима в переговорной</span></label>
+        <label class="opt" onclick="sel('m4q2',3)"><input type="radio" name="m4q2"><div class="opt-dot"></div><span class="opt-text">Записывает только итоговую стоимость — остальное не нужно</span></label>
+      </div>
+      <div class="fb" id="m4q2-fb"></div>
+      <button class="check-btn" onclick="chk('m4q2',2,'m4')" id="m4q2-btn">Проверить ответ</button>
+    </div>
+
+    <!-- M4Q3 -->
+    <div class="qcard" id="m4q3">
+      <div class="q-meta">
+        <span class="q-tag" style="background:#E6F4F1;color:#1D6B5E">КУРАТОР · 03</span>
+        <span class="q-diff">🔥 Средний</span>
+      </div>
+      <div class="q-text">Консультация завершена. Врач в кабинете, пациент выходит. Когда куратор начинает разговор о деньгах и плане лечения?</div>
+      <div class="opts" id="m4q3-opts">
+        <label class="opt" onclick="sel('m4q3',0)"><input type="radio" name="m4q3"><div class="opt-dot"></div><span class="opt-text">Прямо у кабинета, пока впечатления свежие — сразу после выхода пациента</span></label>
+        <label class="opt" onclick="sel('m4q3',1)"><input type="radio" name="m4q3"><div class="opt-dot"></div><span class="opt-text">В кабинете врача, в конце консультации — пока врач рядом, пациенту легче решиться</span></label>
+        <label class="opt" onclick="sel('m4q3',2)"><input type="radio" name="m4q3"><div class="opt-dot"></div><span class="opt-text">В переговорной или отдельной зоне у ресепшена — после того как куратор уточнил план у врача и распечатал его</span></label>
+        <label class="opt" onclick="sel('m4q3',3)"><input type="radio" name="m4q3"><div class="opt-dot"></div><span class="opt-text">Отправляет план по WhatsApp через час — пациенту нужно время собраться с мыслями</span></label>
+      </div>
+      <div class="fb" id="m4q3-fb"></div>
+      <button class="check-btn" onclick="chk('m4q3',2,'m4')" id="m4q3-btn">Проверить ответ</button>
+    </div>
+
+    <!-- M4Q4 -->
+    <div class="qcard" id="m4q4">
+      <div class="q-meta">
+        <span class="q-tag" style="background:#E6F4F1;color:#1D6B5E">КУРАТОР · 04</span>
+        <span class="q-diff">💎 Сложный</span>
+      </div>
+      <div class="q-text">После разговора в переговорной пациентка говорит: «Мне нужно посоветоваться с мужем, я напишу». Что делает куратор?</div>
+      <div class="opts" id="m4q4-opts">
+        <label class="opt" onclick="sel('m4q4',0)"><input type="radio" name="m4q4"><div class="opt-dot"></div><span class="opt-text">«Хорошо, ждём вас! Если что — пишите» — уважает решение пациентки</span></label>
+        <label class="opt" onclick="sel('m4q4',1)"><input type="radio" name="m4q4"><div class="opt-dot"></div><span class="opt-text">Пытается дожать прямо сейчас — объясняет все преимущества ещё раз</span></label>
+        <label class="opt" onclick="sel('m4q4',2)"><input type="radio" name="m4q4"><div class="opt-dot"></div><span class="opt-text">Фиксирует 3 вещи: конкретную дату ответа, канал связи, что пришлёт до этого момента (расчёт рассрочки, видео врача, кейс). Ставит задачу в CRM на эту дату.</span></label>
+        <label class="opt" onclick="sel('m4q4',3)"><input type="radio" name="m4q4"><div class="opt-dot"></div><span class="opt-text">Предлагает мужу тоже прийти на консультацию — без него не обойтись</span></label>
+      </div>
+      <div class="fb" id="m4q4-fb"></div>
+      <button class="check-btn" onclick="chk('m4q4',2,'m4')" id="m4q4-btn">Проверить ответ</button>
+    </div>
+
+    <div class="mod-div"><span class="mod-div-label">ПРАКТИЧЕСКИЕ ЗАДАНИЯ</span></div>
+
+    <div class="sec-head">
+      <div class="sec-num" style="background:var(--gold);color:var(--dark)">П</div>
+      <div class="sec-head-text"><h2>Практические задания</h2><p>Руководитель проверяет вживую — пишите развёрнуто</p></div>
+    </div>
+
+    <!-- M4T1 -->
+    <div class="tcard">
+      <div class="tcard-head">
+        <span class="t-badge" style="background:#1D6B5E;color:#fff">ЗАДАНИЕ 01</span>
+        <span class="t-title">Напишите скрипт встречи пациента — слово в слово</span>
+      </div>
+      <div class="tcard-body">
+        <span class="diff d1">⚡ Базовое</span>
+        <div class="scenario">
+          <strong>Ситуация:</strong>
+          К вам пришла Ирина, 47 лет, на первичную консультацию по имплантации. Вы встречаете её у входа. Напишите полный скрипт: что вы говорите при встрече, как представляетесь, что объясняете про визит и как провожаете к кабинету. Учитывайте, что у неё может быть тревога.
+        </div>
+        <p class="t-instr">✍️ Напишите скрипт встречи полностью (как будто говорите вживую):</p>
+        <textarea class="textarea xtall" placeholder="«Ирина? Добрый день! Меня зовут...»"></textarea>
+        <div class="hint">
+          <button class="hint-btn" onclick="hint(this)"><span class="hint-arr">▶</span>Подсказка — что обязательно включить</button>
+          <div class="hint-body">
+            <div class="hi">Имя пациентки + своё имя + слово «куратор» (не менеджер)</div>
+            <div class="hi">«Я ваш персональный куратор — единственный контакт в клинике»</div>
+            <div class="hi">Структура визита: осмотр → снимок → план → разговор с вами</div>
+            <div class="hi">Сколько займёт: «около 40 минут»</div>
+            <div class="hi">Снятие тревоги: «всё по шагам, ничего неожиданного»</div>
+            <div class="hi">«После консультации мы с вами ещё раз всё обсудим — уже спокойно»</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M4T2 -->
+    <div class="tcard">
+      <div class="tcard-head">
+        <span class="t-badge coral">ЗАДАНИЕ 02</span>
+        <span class="t-title">Разговор в переговорной: пациентка говорит «дорого»</span>
+      </div>
+      <div class="tcard-body">
+        <span class="diff d2">🔥 Средний</span>
+        <div class="scenario">
+          <strong>Ситуация:</strong>
+          После консультации вы сидите с пациенткой Светланой, 51 год. Врач предложил план на 480 000 ₸: три импланта Straumann с коронками. Вы показали распечатку с тремя вариантами цены. Светлана посмотрела и сказала: «Это очень дорого, я не рассчитывала на такую сумму». Напишите полный ответ куратора.
+        </div>
+        <p class="t-instr">✍️ Напишите что вы говорите Светлане — развёрнуто, с конкретными цифрами рассрочки:</p>
+        <textarea class="textarea xtall" placeholder="«Светлана, понимаю — сумма серьёзная...»"></textarea>
+        <div class="hint">
+          <button class="hint-btn" onclick="hint(this)"><span class="hint-arr">▶</span>Подсказка — структура разговора в переговорной</button>
+          <div class="hint-body">
+            <strong>4 блока разговора:</strong>
+            <div class="hi">Принятие: «Да, сумма серьёзная — понимаю» (не спорить)</div>
+            <div class="hi">Уточнение: «Что именно смущает — сама сумма или то что прямо сейчас?»</div>
+            <div class="hi">Финансовые инструменты: рассрочка Kaspi 12 мес = 40 000 ₸/мес, 24 мес = 20 000 ₸/мес</div>
+            <div class="hi">Или поэтапная оплата: сначала за 1 имплант, потом за следующий</div>
+            <div class="hi">Закрытие: конкретное предложение — «Давайте зафиксируем первый этап — это 160 000 ₸, или 13 500 ₸/мес»</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- M4T3 -->
+    <div class="tcard">
+      <div class="tcard-head">
+        <span class="t-badge green">ЗАДАНИЕ 03</span>
+        <span class="t-title">Follow-up: пациент пропал после «подумаю» — 5 дней тишины</span>
+      </div>
+      <div class="tcard-body">
+        <span class="diff d3">💎 Сложное</span>
+        <div class="scenario">
+          <strong>Ситуация:</strong>
+          Арман, 44 года, был на консультации 5 дней назад. После разговора в переговорной сказал «подумаю» и ушёл. В день консультации вы отправили ему PDF плана и кейс похожего пациента. Он прочитал, но не ответил. Прошло 5 дней — тишина. Напишите сообщение для Армана (касание «День 5» из регламента follow-up).
+        </div>
+        <p class="t-instr">✍️ Напишите сообщение — с конкретной ценностью, без давления:</p>
+        <textarea class="textarea xtall" placeholder="«Арман, добрый день! ...»"></textarea>
+        <div class="hint">
+          <button class="hint-btn" onclick="hint(this)"><span class="hint-arr">▶</span>Подсказка — касание «День 5»</button>
+          <div class="hint-body">
+            <strong>Касание День 5 = дополнительный материал под возражение:</strong>
+            <div class="hi">Не «просто напомнить» — это раздражает. Принести конкретную ценность</div>
+            <div class="hi">Варианты: расчёт рассрочки на 24 месяца, видео от врача 30 сек, второй кейс похожего пациента</div>
+            <div class="hi">Формат: «Арман, добрый день! Я Алина из клиники [название]. Пока вы обдумываете — хочу прислать кое-что полезное...»</div>
+            <div class="hi">В конце — мягкий вопрос: «Есть ли вопросы, на которые могу ответить прямо сейчас?»</div>
+            <div class="hi">НЕ писать: «Когда примете решение?», «Ну что надумали?»</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="finish-btn" onclick="finishModule('m4')">Завершить модуль 4 и посмотреть результат →</button>
+
+    <div class="score-block" id="m4-score">
+      <div class="sc-label">РЕЗУЛЬТАТ · МОДУЛЬ 4</div>
+      <div class="sc-num" id="m4-sc-num">—</div>
+      <div class="sc-sub">правильных ответов в тестах</div>
+      <div class="sc-bar"><div class="sc-bar-fill" id="m4-sc-fill" style="width:0%"></div></div>
+      <div class="sc-msg" id="m4-sc-msg"></div>
+      <div class="sc-tasks">
+        <p>Практика — проверьте с руководителем:</p>
+        <li>Задание 1: скрипт встречи Ирины, 47 лет</li>
+        <li>Задание 2: разговор о цене со Светланой в переговорной</li>
+        <li>Задание 3: follow-up сообщение Арману на день 5</li>
+      </div>
+      <button class="reset-btn" onclick="resetModule('m4')">Пройти ещё раз</button>
+    </div>
+
+  </div></div>
+</div>
+
+</body>
+</html>
